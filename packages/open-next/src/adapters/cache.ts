@@ -387,8 +387,8 @@ export default class Cache {
         const uniquePaths = Array.from(
           new Set(
             toInsert
-              // We need to filter fetch cache key as they are not in the CDN
-              .filter((t) => t.tag.startsWith(SOFT_TAG_PREFIX))
+              // Filter out fetch cache keys (hex hashes) as they are not in the CDN
+              .filter((t) => !t.path.match(/^[a-f0-9]{64}$/))
               .map((t) => `/${t.path}`),
           ),
         );
